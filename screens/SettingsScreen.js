@@ -4,20 +4,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { doc, onSnapshot, setDoc } from 'firebase/firestore'
 import { database } from '../firebase'
 
-// Ét dokument med alle indstillinger: settings/clinic
 const settingsRef = doc(database, 'settings', 'clinic')
 
 export default function SettingsScreen({ navigation }) {
   const [checkoutEnabled, setCheckoutEnabled] = useState(false)
   const insets = useSafeAreaInsets()
 
-  // Lyt på indstillingen, så kontakten altid viser det, der står i databasen
   useEffect(() => {
     const unsubscribe = onSnapshot(settingsRef, (snapshot) => {
       if (snapshot.exists()) {
         setCheckoutEnabled(snapshot.data().checkoutEnabled === true)
       } else {
-        setCheckoutEnabled(false) // findes dokumentet ikke, er check-ud slået fra
+        setCheckoutEnabled(false) 
       }
     })
     return unsubscribe

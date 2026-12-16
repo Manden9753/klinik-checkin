@@ -21,7 +21,6 @@ const SMILEYS = [
   { value: 5, emoji: '😄' },
 ]
 
-// "Anna Holm Jensen" bliver til "Anna J." (af hensyn til privatlivet i venteværelset)
 function shortName(fullName) {
   const parts = fullName.trim().split(' ')
   if (parts.length === 1) return parts[0]
@@ -29,13 +28,12 @@ function shortName(fullName) {
 }
 
 export default function CheckoutScreen({ navigation }) {
-  const [people, setPeople] = useState([]) // dem der er tjekket ind, men ikke ud
-  const [selected, setSelected] = useState(null) // den der er valgt
+  const [people, setPeople] = useState([]) 
+  const [selected, setSelected] = useState(null) 
   const [sending, setSending] = useState(false)
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
 
-  // Smileyerne fylder højst 80, men bliver mindre på smalle skærme, så alle 5 er der plads til
   const smileySize = Math.min(80, width / 8)
 
   useEffect(() => {
@@ -51,12 +49,12 @@ export default function CheckoutScreen({ navigation }) {
   async function sendRating(value) {
     setSending(true)
     try {
-      // Vurderingen gemmes anonymt, uden navn
+
       await addDoc(collection(database, 'ratings'), {
         value,
         createdAt: serverTimestamp(),
       })
-      // Kunden markeres som tjekket ud
+
       await updateDoc(doc(database, 'checkins', selected.id), { checkedOut: true })
 
       navigation.replace('Thanks', {
@@ -70,7 +68,7 @@ export default function CheckoutScreen({ navigation }) {
     }
   }
 
-  // Skærm 2: vælg smiley
+
   if (selected) {
     return (
       <View style={styles.centered}>
@@ -89,7 +87,7 @@ export default function CheckoutScreen({ navigation }) {
     )
   }
 
-  // Skærm 1: vælg dit navn
+
   return (
     <View style={[styles.container, { paddingTop: insets.top + 20 }]}>
       <Text style={styles.title}>Hvem er du?</Text>

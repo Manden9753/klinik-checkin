@@ -27,7 +27,6 @@ export default function DashboardScreen({ navigation }) {
       list.sort((a, b) => (a.createdAt?.toMillis() ?? Date.now()) - (b.createdAt?.toMillis() ?? Date.now()))
       setCheckins(list)
 
-      // Første gang vi henter data er det ikke "nye" check-ins
       if (!firstLoad.current) {
         snapshot.docChanges().forEach((change) => {
           if (change.type === 'added') {
